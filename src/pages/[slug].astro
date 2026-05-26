@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+type Posts = {
+  frontmatter: {
+    title: string;
+    description: string;
+    image: string;
+  };
+  file: string;
+  Content: string;
+};
+
+export async function getStaticPaths() {
+  const posts = import.meta.glob<Posts>('../posts/*.md', { eager: true });
+    const allPosts = Object.values(posts);
+    
+  return allPosts.map((post) => ({
+    params: {
+      slug: post.file.split('/').pop()!.replace('.md', '')
+    },
+    props: { post }
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, frontmatter } = Astro.props.post;
+---
+
+<Layout >
+
+
+
+
+  <!-- HERO -->
+  <div class="w-full mx-auto relative">
+    <img 
+      src={frontmatter.image} 
+      alt="" 
+      class="w-full h-180 object-cover object-center"
+    />
+
+    <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+      <h2 class="text-[var(--white-soft)] text-center px-4">
+        {frontmatter.title}
+      </h2>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO -->
+<section class="bg-[var(--white-soft)] w-full overflow-hidden">   
+  <div class="max-w-3xl mx-auto px-4 py-10">
+
+    <article class="alt-text text-justify">
+      <Content />
+    </article>
+
+  </div>
+
+</section>
+</Layout>

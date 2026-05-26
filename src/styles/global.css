@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --red: #8b1e1e;
+  --red-light: #a52a2a;
+  --red-dark: #5c1414;
+  --cream: #e6ded3;
+  --cream-dark: #d6cbbe;
+  --cream-light: #cfc6ba;
+  --black-soft: #1c1c1c;
+  --gray: #3a3a3a;
+  --white-soft: #f8f6f2;
+  --gray-light: #efeae3;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  color: var(--white-soft);
+}
+
+.alt-text {
+  color: var(--black-soft);
+}
+
+@layer base {
+  h1 {
+    @apply text-5xl leading-tight font-semibold;
+  }
+  h2 {
+    @apply text-4xl leading-tight font-semibold;
+  }
+  h3 {
+    @apply text-2xl font-semibold;
+  }
+  h4 {
+    @apply text-2xl;
+  }
+  p {
+    @apply text-base leading-relaxed;
+  }
+  ul {
+    @apply text-lg;
+  }
+
+  section {
+    @apply py-16 px-4;
+  }
+
+  button {
+    @apply text-lg cursor-pointer;
+  }
+
+  a {
+    @apply cursor-pointer text-lg;
+  }
+
+  input,
+  textarea {
+    @apply p-3 rounded-md border focus:outline-none focus:ring-1;
+  }
+}

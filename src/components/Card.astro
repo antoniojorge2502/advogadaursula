@@ -1,0 +1,15 @@
+---
+const {title, description} = Astro.props;
+---
+
+ <div class="p-6 border rounded-lg bg-[var(--red-dark)]">
+        <div class="inline-block
+ bg-[var(--white-soft)] p-3 rounded-sm
+">
+        <slot name="icon"></slot>
+        </div>
+      <h3>{title}</h3>
+      <p>
+        {description}
+      </p>
+</div>

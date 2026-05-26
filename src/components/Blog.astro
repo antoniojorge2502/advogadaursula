@@ -1,0 +1,36 @@
+---
+import Post from './Post.astro'
+
+type BlogPost = {
+  frontmatter: {
+    title: string;
+    slug: string;
+    description: string;
+    image: string;
+  };
+  
+};
+
+const posts = import.meta.glob('../posts/*.md', { eager: true }) as Record<string, BlogPost>;
+
+const allPosts = Object.values(posts);
+---
+<section id="blog" class="bg-[var(--cream)] flex flex-col items-center gap-[1.5rem] color-[var(--black-soft)]">
+    <h2 class="alt-text">Blog</h2>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+          {allPosts.map((post) => (
+           
+            <Post
+              title={post.frontmatter.title}
+              description={post.frontmatter.description}
+              image={post.frontmatter.image}
+              slug={post.frontmatter.slug}
+             
+            />
+          
+          ))}
+        
+    </div>
+
+</section>
